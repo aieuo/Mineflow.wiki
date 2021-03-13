@@ -93,3 +93,9 @@ public function execute(Recipe $origin): \Generator {
 ```php
 aieuo\mineflow\utils\Language::add(array $messages, string $languageName)
 ```
+
+# アクションのカテゴリを追加する
+```php
+aieuo\mineflow\utils\Category::addCategory(string $category): bool;
+```
+すでに同じ名前のカテゴリが存在して追加できなかった時はfalseが返ってくる
