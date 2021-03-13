@@ -93,6 +93,7 @@ public function execute(Recipe $origin): \Generator {
 ```php
 aieuo\mineflow\utils\Language::add(array $messages, string $languageName)
 ```
+$messagesはキーに置き換え用のキー，値にメッセージが入った配列
 
 # アクションのカテゴリを追加する
 ```php
