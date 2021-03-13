@@ -138,3 +138,28 @@ class AiueoEventTrigger extends EventTrigger {
     }
 }
 ```
+
+# フォームAPI
+## Input
+```php
+public function __construct(string $text, string $placeholder = "", string $default = "", bool $required = false)
+```
+$requiredにtrueを渡すと空白のまま送信された時フォームを再送信してエラーメッセージを表示する
+
+## NumberInput
+```php
+public function __construct(string $text, string $placeholder = "", string $default = "", bool $required = false, ?float $min = null, ?float $max = null, array $excludes = [])
+```
+数字以外が入力された時フォームを再送信してエラーメッセージを表示する
+
+## ExampleInput
+```php
+public function __construct(string $text, string $example = "", string $default = "", bool $required = false)
+```
+Inputのplaceholderに`Language::get("form.example", [$example])`を渡す
+
+## ExampleNumberInput
+```php
+public function __construct(string $text, string $example = "", string $default = "", bool $required = false, ?float $min = null, ?float $max = null, array $excludes = [])
+```
+NumberInputのplaceholderに`Language::get("form.example", [$example])`を渡す
