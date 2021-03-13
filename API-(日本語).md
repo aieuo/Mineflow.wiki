@@ -52,12 +52,12 @@ class ClearInventory extends FlowItem implements PlayerFlowItem {
             ->setContents([
                 new Label($this->getDescription()),
                 new PlayerVariableDropdown($variables, $this->getPlayerVariableName()), // プレイヤー変数を選択するためのドロップダウン
-                new CancelToggle(),
+                new CancelToggle(), // このトグルを選択した場合はフォーム入力のエラーを無視して前のフォーム(アクション一覧)に戻る
             ]);
     }
 
     public function parseFromFormData(array $data): array { // フォームで受け取った値をself::loadSaveData() に渡すために整形する
-        return ["contents" => [$data[1]], "cancel" => $data[2]];
+        return ["contents" => [$data[1]], "cancel" => $data[2]]; // cancelはCancelToggleの値を入れる
     }
 
     public function loadSaveData(array $content): FlowItem { // 保存していたデータを読み込む
