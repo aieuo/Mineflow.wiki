@@ -70,6 +70,9 @@ class ClearInventory extends FlowItem implements PlayerFlowItem {
     }
 }
 ```
+プレイヤー変数を使用するアクションなら`PlayerFlowItem`と`PlayerFlowItemTrait`を使用します
+ブロックなら`BlockFlowItem`と`BlockFlowItemTrait`のようにアクション内で使用するMineflow変数の型に合わせたものを追加していきます
+
 
 # アクションを条件にする
 アクションにaieuo\mineflow\flowItem\condition\Conditionをimplementsします
@@ -87,8 +90,6 @@ public function execute(Recipe $origin): \Generator {
     return $player->isOp();
 }
 ```
-プレイヤー変数を使用するアクションなら`PlayerFlowItem`と`PlayerFlowItemTrait`を使用します
-ブロックなら`BlockFlowItem`と`BlockFlowItemTrait`のようにアクション内で使用するMineflow変数の型に合わせたものを追加していきます
 
 
 # メッセージを追加，変更する
@@ -102,6 +103,7 @@ $messagesはキーに置き換え用のキー，値にメッセージが入っ�
 aieuo\mineflow\utils\Category::addCategory(string $category): bool;
 ```
 すでに同じ名前のカテゴリが存在して追加できなかった時はfalseが返ってくる
+
 
 # イベントトリガを追加する
 EventTriggerを継承したクラスを作成し，
@@ -140,6 +142,7 @@ class AiueoEventTrigger extends EventTrigger {
     }
 }
 ```
+
 
 # 変数の型を追加する
 `aieuo\mineflow\variable\ObjectVariable`を継承したクラスを作成する
