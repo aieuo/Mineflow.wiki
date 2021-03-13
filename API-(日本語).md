@@ -99,3 +99,41 @@ aieuo\mineflow\utils\Language::add(array $messages, string $languageName)
 aieuo\mineflow\utils\Category::addCategory(string $category): bool;
 ```
 すでに同じ名前のカテゴリが存在して追加できなかった時はfalseが返ってくる
+
+# イベントトリガを追加する
+EventTriggerを継承したクラスを作成し，
+```php
+aieuo\mineflow\trigger\event\EventTriggerList::add(EventTrigger $trigger);
+```
+で登録する
+
+例
+```php
+<?php
+
+namespace aieuo\mineflow\trigger\event;
+
+class AiueoEventTrigger extends EventTrigger {
+
+    public function __construct(string $subKey = "") {
+        parent::__construct(AiueoEvent::class, $subKey); // クラス名を渡す
+    }
+
+    public function getTargetEntity(Event $event): ?Entity {
+        return $event->getPlayer(); // {target}変数に入るエンティティを返す
+    }
+
+    public function getVariables($event): array { // アクションを実行したときにレシピに追加する変数を返す (array<string, Variable>)
+        $target = $event->getPlayer();
+        $block = $event->getBlock();
+        return array_merge(DefaultVariables::getPlayerVariables($target), DefaultVariables::getBlockVariables($block));
+    }
+
+    public function getVariablesDummy(): array { // self::getVariables() で返す変数と同じ変数名で中身を含まないダミーを返す
+        return [
+            "target" => new DummyVariable("target", DummyVariable::PLAYER),
+            "block" => new DummyVariable("block", DummyVariable::BLOCK),
+        ];
+    }
+}
+```
