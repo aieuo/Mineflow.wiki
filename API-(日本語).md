@@ -87,6 +87,8 @@ public function execute(Recipe $origin): \Generator {
     return $player->isOp();
 }
 ```
+プレイヤー変数を使用するアクションなら`PlayerFlowItem`と`PlayerFlowItemTrait`を使用します
+ブロックなら`BlockFlowItem`と`BlockFlowItemTrait`のようにアクション内で使用するMineflow変数の型に合わせたものを追加していきます
 
 
 # メッセージを追加，変更する
