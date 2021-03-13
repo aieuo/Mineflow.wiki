@@ -71,6 +71,24 @@ class ClearInventory extends FlowItem implements PlayerFlowItem {
 }
 ```
 
+# アクションを条件にする
+アクションにaieuo\mineflow\flowItem\condition\Conditionをimplementsします
+
+## 条件の判定
+FlowItem::execute() の戻り値に判定結果を指定します
+```php
+public function execute(Recipe $origin): \Generator {
+    $this->throwIfCannotExecute();
+
+    $player = $this->getPlayer($origin);
+    $this->throwIfInvalidPlayer($player);
+
+    yield true;
+    return $player->isOp();
+}
+```
+
+
 # メッセージを追加，変更する
 ```php
 aieuo\mineflow\utils\Language::add(array $messages, string $languageName)
