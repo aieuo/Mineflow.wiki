@@ -139,6 +139,23 @@ class AiueoEventTrigger extends EventTrigger {
 }
 ```
 
+# 変数の型を追加する
+`aieuo\mineflow\variable\ObjectVariable`を継承したクラスを作成する
+```php
+class AiueoObjectVariable extends ObjectVariable {
+    public function getValueFromIndex(string $index): ?Variable { // {変数名.$index}のように書いた時に置き換える変数を取得する
+        switch ($index) {
+            case "name":
+                $variable = new StringVariable("aieuo", "name"); // {変数名.name} => aieuo
+                break;
+            default:
+                return null;
+        }
+        return $variable;
+    }
+}
+```
+
 # フォームAPI
 ## Input
 ```php
