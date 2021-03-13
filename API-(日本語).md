@@ -163,3 +163,9 @@ Inputのplaceholderに`Language::get("form.example", [$example])`を渡す
 public function __construct(string $text, string $example = "", string $default = "", bool $required = false, ?float $min = null, ?float $max = null, array $excludes = [])
 ```
 NumberInputのplaceholderに`Language::get("form.example", [$example])`を渡す
+
+## CancelToggle
+選択された場合Inputの空白チェックなどを無視して前のフォームに戻る
+
+## PlayerVariableDropdown, BlockVariableDropdown, ItemVariableDropdown, PositionVariableDropdown ...
+名前の型の変数を選択するドロップダウンを表示する
