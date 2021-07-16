@@ -1,188 +1,251 @@
 # Variable
 
-`{` と `}`で囲った文字は変数と認識されて置き換えられます。  
-例: `{target}`, `{item}`
+Characters enclosed by "{" and "}" are recognized as variables and will be replaced.  
+examples: `{target}`, `{item}`
 
 ## Operator
 
-一部の変数では`+`, `-`, `*`, `/`を使用して計算し，結果を展開することができます．  
-例: `{number1 + number2}`, `{number * 10}`, `{target.name * 2}`
+Some variables can be calculated using `+`, `-`, `*`, and `/`.  
+examples: `{number1 + number2}`, `{number * 10}`, `{target.name * 2}`
 
 ## Property (index)
 
-`{aiueo.oo}`のように変数名の後に`.`で区切ってプロパティを指定することができます.  
-例: `{list.0}`, `{target.name}`, `{target.item.id}`
+You can specify the property by separating the variable names with a period like `{aiueo.oo}`.  
+examples: `{list.0}`, `{target.name}`, `{target.item.id}`
 
 ## Method
 
-`{aiueo.oo()}`のように変数名の後に`.`を付け，`メソッド名()`を書くことで実行できます．  
-(プロパティが動的に変化する変数のプロパティと区別するためにも使用されます．)  
-例: `{list.count()}`, `{aieuo.aie(a, 10)}`
+You can execute a method by adding `.` and `methodname()` after the variable name like `{aiueo.oo()}`.  
+(It is also used to distinguish properties from those of variables whose properties change dynamically.)  
+examples: `{list.count()}`, `{aieuo.aie(a, 10)}`
 
 ## Variable type
 
 ### string
 
-|  operator  | right | 説明  | 演算後の型 |
+| operator | right | description | result |
 | ---- | ---- | ---- | ---- |
-|  +  | [string](#string) | 文字列を連結する  | [string](#string) |
-|  -  | [string](#string) | 文字列を削除する  | [string](#string) |
-|  *  | [number](#number) | 文字列を繰り返す  | [string](#string) |
+| + | [string](#string) | join strings | [string](#string) |
+| - | [string](#string) | delete a string | [string](#string) |
+| * | [number](#number) | repeat a string | [string](#string) |
+
+<details>
+<summary>methods</summary>
+
+> #### length
+> 文字列の長さを取得する  
+> examples: `{str.length()}`
+>
+> |arguments | description | type |
+> | ---- | ---- | ---- |
+> | return value | 文字列の長さ | [number](#number) |
+
+> #### toLowerCase
+> Make a string lowercase  
+> examples: `{str.toLowerCase()}`
+>
+> |arguments | description | type |
+> | ---- | ---- | ---- |
+> | return value | lowercased string | [string](#string) |
+
+> #### toUpperCase
+> Make a string uppercase  
+> examples: `{str.toUpperCase()}`
+>
+> |arguments | description | type |
+> | ---- | ---- | ---- |
+> | return value | uppercased string | [string](#string) |
+
+> #### substring
+> Return part of a string  
+> examples: `{str.substring(1, 5)}`
+>
+> |arguments | description | type |
+> | ---- | ---- | ---- |
+> | start | index to start | [number](#number) |
+> | length | length of part of a string | [number](#number) |
+> | return value | extracted part of string | [string](#string) |
+
+</details>
 
 ### number
 
-|  operator  | right | 説明  | 演算後の型 |
+| operator | right | description | result |
 | ---- | ---- | ---- | ---- |
-|  +  | [number](#number) | 左辺の変数と右辺の変数を足す  | [number](#number) |
-|  -  | [number](#number) | 左辺の変数から右辺の変数を引く  | [number](#number) |
-|  *  | [number](#number) | 左辺の変数に右辺の変数を掛ける  | [number](#number) |
-|  /  | [number](#number) | 左辺の変数を右辺の変数で割る  | [number](#number) |
+| + | [number](#number) | addition | [number](#number) |
+| - | [number](#number) | subtraction | [number](#number) |
+| * | [number](#number) | multiplication | [number](#number) |
+| / | [number](#number) | division | [number](#number) |
 
 ### bool
 
 ### list
 
-methods:
+<details>
+<summary>methods</summary>
 
-> #### count  
-> リストの要素数を取得する  
-> 使用例: `{list.count()}`
-> 
-> |  引数 | 説明  | 型 |
+> #### count
+> Get the number of elements  
+> examples: `{list.count()}`
+>
+> | arguments | description | type |
 > | ---- | ---- | ---- |
-> |  戻り値  | リストの要素数  | [number](#number) |
+> | return value | Number of elements | [number](#number) |
+
+</details>
 
 ### map
 
-メソッド一覧:
+<details>
+<summary>methods</summary>
 
-> #### count  
-> マップの要素数を取得する  
-> 使用例: `{list.count()}`
-> 
-> |  引数 | 説明  | 型 |
+> #### count
+> Get the number of elements  
+> examples: `{list.count()}`
+>
+> | arguments | description | type |
 > | ---- | ---- | ---- |
-> |  戻り値  | マップの要素数  | [number](#number) |
+> | return value | Number of elements | [number](#number) |
+
+</details>
 
 ### item
 
-アイテムの情報を持っている変数  
-プロパティ一覧:
+A variable containing item data.  
+properties:
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| name | アイテムの名前  |  [string](#string) |
-| id | アイテムのID  |  [number](#number) |
-| damage |　アイテムのダメージ値  |  [number](#number) |
-| count | アイテムの個数  |  [number](#number) |
-| lore | アイテムの説明  |  [list [string]](#list) |
+| name | name of item | [string](#string) |
+| id | id of item | [number](#number) |
+| damage | damage value of item | [number](#number) |
+| count | number of items | [number](#number) |
+| lore | lore of item | [list [string]](#list) |
 
 ### world
 
-ワールドの情報を持っている変数  
-プロパティ一覧:
+A variable containing world data.  
+properties:
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| name | ワールド名 | [string](#string) |
-| folderName | ワールドのフォルダー名 | [string](#string) |
-| id | ワールドのID | [number](#number) |
+| name | name of world | [string](#string) |
+| folderName | folder name of world | [string](#string) |
+| id | id of world | [number](#number) |
+| players | list of players in the world | [list [player]](#list) |
 
 ### vector3
 
-3次元ベクトルの情報を持っている変数  
-プロパティ一覧:
+A variable containing 3D vector data.  
+properties:
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| x | x座標の値 | [number](#number) |
-| y | y座標の値 | [number](#number) |
-| z | z座標の値 | [number](#number) |
-| xyz | x座標とy座標とz座標の値 | [string](#string) |
+| x | x-coordinate value of the position | [number](#number) |
+| y | y-coordinate value of the position | [number](#number) |
+| z | z-coordinate value of the position | [number](#number) |
+| xyz | x, y and z coordinate value of the position | [string](#string) |
 
 ### position
 
-座標の情報を持っている変数  
-プロパティ一覧:  
-([vector3](#vector3)のプロパティもすべて使用できます)
+A variable containing position data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3).)
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| world | 座標のワールド | [world](#world) |
-| position | 座標 | [position](#position) |
+| world | world of the position | [world](#world) |
+| position | coordinates | [position](#position) |
+
+### location
+
+A variable containing location data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3) and [position](#position).)
+
+| property | description | type |
+| ---- | ---- | ---- |
+| yaw | angle of the player's body | [number](#number) |
+| pitch | angle of the player's head | [number](#number) |
 
 ### block
 
-ブロックの情報を持っている変数  
-プロパティ一覧:  
-([vector3](#vector3),[position](#position)のプロパティもすべて使用できます)
+A variable containing block data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3) and [position](#position).)
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| name | ブロックの名前 | [string](#string) |
-| id | ブロックのID | [number](#number) |
-| damage | ブロックのダメージ値 | [number](#number) |
+| name | name of block | [string](#string) |
+| id | id of block | [number](#number) |
+| damage | damage value of block | [number](#number) |
 
 ### entity
 
-エンティティの情報を持っている変数  
-プロパティ一覧:  
-([vector3](#vector3),[position](#position)のプロパティもすべて使用できます)
+A variable containing entity data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3) and [position](#position).)
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| id | エンティティのID | [number](#number) |
-| nameTag | エンティティの頭の上に浮いている名前 | [string](#string) |
-| health | エンティティの体力 | [number](#number) |
-| maxHealth | エンティティの最大体力 | [number](#number) |
-| yaw | エンティティの体の向き | [number](#number) |
-| pitch | エンティティの頭の向き | [number](#number) |
-| direction | エンティティの向いている方角 (0=南, 1=西, 2=北, 3=東) | [number](#number) |
+| id | entity id | [number](#number) |
+| nameTag | The name floating above the entity | [string](#string) |
+| health | entity's current health | [number](#number) |
+| maxHealth | entity's max health | [number](#number) |
+| yaw | entity's yaw | [number](#number) |
+| pitch | entity's pitch | [number](#number) |
+| direction | entity's direction (number, 0=South, 1=West, 2=North, 3=East) | [number](#number) |
 
 ### human
 
-人間の情報を持っている変数  
-プロパティ一覧:  
-([vector3](#vector3),[position](#position),[entity](#entity)のプロパティもすべて使用できます)  
+A variable containing human data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3), [position](#position), and [entity](#entity).)
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| hand | プレイヤーの手にあるアイテム | [item](#item) |
-| food | プレイヤーの空腹度 | [number](#number) |
+| hand | player's hand item | [item](#item) |
+| food | player's food level | [number](#number) |
+| xp | current total xp of a player | [number](#number) |
+| xp_level | xp level of a player | [number](#number) |
+| xp_progress | xp progress of a player | [number](#number) |
 
 ### player
 
-プレイヤーの情報を持っている変数  
-プロパティ一覧:  
-([vector3](#vector3),[position](#position),[entity](#entity),[human](#human)のプロパティもすべて使用できます)
+A variable containing player data.  
+properties:  
+(You can also use all the properties of the [vector3](#vector3), [position](#position), [entity](#entity), and [human](#human).)
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| name | プレイヤーの名前 | [string](#string) |
+| name | name of player | [string](#string) |
+| display_name | display name of player | [string](#string) |
+| ping | ping of player | [number](#number) |
+| locale | language that the player is using | [string](#string) |
 
 ### event
 
-イベントの情報を持っている変数  
-プロパティ一覧:  
+A variable containing event data.  
+properties:
 
-|  プロパティ名  |  説明  | 型 |
+| property | description | type |
 | ---- | ---- | ---- |
-| name | イベントの名前 | [string](#string) |
+| name | name of event | [string](#string) |
 
-## デフォルト変数の一覧
+## default variables
 
-| 変数名 | 説明 | 型 | 条件 |
-| ---- | ---- | ---- | ---- |
-| server_name | サーバーの名前 | [string](#string) | - |
-| microtime | 現在のマイクロ秒 | [number](#number) | - |
-| time | 現在の時刻 | [string](#string) | - |
-| date | 現在の日付 | [string](#string) | - |
-| default_world | デフォルトのワールド名 | [string](#string) | - |
-| onlines | オンラインのプレイヤー名 | [list [string]](#list) | - |
-| ops | opの名前 | [list [string]](#list) | - |
-| event | レシピを実行したときのイベント | [event](#event) | - |
-| target | 実行したプレイヤー| [player](#player) | プレイヤーが実行したとき |
-| target | 実行したエンティティ | [entity](#entity) | プレイヤー以外のエンティティが実行したとき |
+| name | description | type |
+| ---- | ---- | ---- |
+| server_name | server name | [string](#string) |
+| microtime | current microtime | [number](#number) |
+| time | current time | [string](#string) |
+| date | current date | [string](#string) |
+| default_world | default world name | [string](#string) |
+| onlines | names of online players | [list [string]](#list) |
+| ops | name of operators | [list [string]](#list) |
+| event | event when the recipe executes | [event](#event) |
+| target | a player/entity who executed the recipe | [player](#player), [entity](#entity) |
 
-### トリガーで使用できる変数
-[トリガーのページへ](https://github.com/aieuo/Mineflow/wiki/トリガー)
+### trigger variables
+
+[Trigger](https://github.com/aieuo/Mineflow/wiki/trigger)
