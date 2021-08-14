@@ -232,6 +232,21 @@ properties:
 | ---- | ---- | ---- |
 | name | name of event | [string](#string) |
 
+### server
+
+A variable containing server data.  
+properties:
+
+| property | description | type |
+| ---- | ---- | ---- |
+| name | server name | [string](#string) |
+| tick | server tick | [number](#number) |
+| default_world | default world | [number](#number) |
+| worlds | loaded worlds | [list [world]](#list) |
+| players | players in the server | [list [player]](#list) |
+| livings | livings in the server | [list [entity]](#list) |
+| entities | entities in the server | [list [entity]](#list) |
+
 ## default variables
 
 | name | description | type |
