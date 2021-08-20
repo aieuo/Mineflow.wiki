@@ -6,7 +6,20 @@ examples: `{target}`, `{item}`
 ## Operator
 
 Some variables can be calculated using `+`, `-`, `*`, and `/`.  
-examples: `{number1 + number2}`, `{number * 10}`, `{target.name * 2}`
+operator priority: `* /` > `+ -` > `>`.   
+examples: `{number1 + number2}`, `{number * 10}`, `{target.name * 2}`, `{server.players > it.hand}`
+
+### \>operator
+
+`>` is used to apply the right-hand expression to the elements of the left-hand list variable.  
+When the right-hand side expression is executed, each element of the list is added as a variable named `it`.    
+Usage example:  
+**Create a list of names of items that players on the server have in their hands**
+`{server.players > it.hand > it.name}`  
+**Create a list of the stats of creatures on the server multiplied by 10**
+`{server.livings > it.health * 10}`  
+
+Translated with www.DeepL.com/Translator (free version)
 
 ## Property (index)
 
@@ -79,7 +92,19 @@ examples: `{list.count()}`, `{aieuo.aie(a, 10)}`
 
 ### bool
 
+|  演算子  | 右辺の型 | 説明  | 演算後の型 |
+| ---- | ---- | ---- | ---- |
+|  +  | [bool](#bool) | Logical OR of the left variable and right variable | [bool](#bool) |
+|  *  | [bool](#bool) | Logical AND of the left variable and right variable | [bool](#bool) |
+
 ### list
+
+|  演算子  | 右辺の型 | 説明  | 演算後の型 |
+| ---- | ---- | ---- | ---- |
+|  +  | except [list](#list) | Apply + to each element in the list | [number](#number) |
+|  -  | except [list](#list) | Apply - to each element in the list | [number](#number) |
+|  *  | except [list](#list) | Apply * to each element in the list | [number](#number) |
+|  /  | except [list](#list) | Apply / to each element in the list | [number](#number) |
 
 <details>
 <summary>methods</summary>
@@ -95,6 +120,13 @@ examples: `{list.count()}`, `{aieuo.aie(a, 10)}`
 </details>
 
 ### map
+
+|  演算子  | 右辺の型 | 説明  | 演算後の型 |
+| ---- | ---- | ---- | ---- |
+|  +  | except [list](#list) | Apply + to each element in the map | [number](#number) |
+|  -  | except [list](#list) | Apply - to each element in the map | [number](#number) |
+|  *  | except [list](#list) | Apply * to each element in the map | [number](#number) |
+|  /  | except [list](#list) | Apply / to each element in the map | [number](#number) |
 
 <details>
 <summary>methods</summary>
@@ -133,6 +165,8 @@ properties:
 | folderName | folder name of world | [string](#string) |
 | id | id of world | [number](#number) |
 | players | list of players in the world | [list [player]](#list) |
+| livings | list of livings in the world | [list [entity]](#list) |
+| entities | list of entities in the world | [list [entity]](#list) |
 
 ### vector3
 
@@ -247,10 +281,19 @@ properties:
 | livings | livings in the server | [list [entity]](#list) |
 | entities | entities in the server | [list [entity]](#list) |
 
+### config
+
+A variable containing config file data.
+
+### scoreboard
+
+A variable containing scoreboard data.
+
 ## default variables
 
 | name | description | type |
 | ---- | ---- | ---- |
+| server | server | [server](#server) |
 | server_name | server name | [string](#string) |
 | microtime | current microtime | [number](#number) |
 | time | current time | [string](#string) |
