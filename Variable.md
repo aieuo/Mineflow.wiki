@@ -19,8 +19,6 @@ Usage example:
 **Create a list of the stats of creatures on the server multiplied by 10**
 `{server.livings > it.health * 10}`  
 
-Translated with www.DeepL.com/Translator (free version)
-
 ## Property (index)
 
 You can specify the property by separating the variable names with a period like `{aiueo.oo}`.  
