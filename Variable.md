@@ -325,17 +325,19 @@ A variable containing player data.
 properties:  
 (You can also use all the properties of the [vector3](#vector3), [position](#position), [entity](#entity), [living](#living), and [human](#human).)
 
-| property | description | type |
-| ---- | ---- | ---- |
-| name | name of player | [string](#string) |
-| display_name | display name of player | [string](#string) |
-| ping | ping of player | [number](#number) |
+| property | description                       | type |
+| ---- |-----------------------------------| ---- |
+| name | name of player                    | [string](#string) |
+| display_name | display name of player            | [string](#string) |
+| ping | ping of player                    | [number](#number) |
 | locale | language that the player is using | [string](#string) |
-| ip | ip address of the player | [string](#string) |
-| port | client port number of the player | [number](#number) |
-| uuid | UUID of the player | [string](#string) |
-| spawn_point | spawn point of the player | [position](#position) |
-| flying | true if the player is flying | [bool](#bool) |
+| ip | ip address of the player          | [string](#string) |
+| port | client port number of the player  | [number](#number) |
+| uuid | UUID of the player                | [string](#string) |
+| spawn_point | spawn point of the player         | [position](#position) |
+| flying | true if the player is flying      | [bool](#bool) |
+| first_played | time the player first played      | [number](#number) |
+| last_played  | time the player last played       | [number](#number) |
 
 ### event
 
@@ -352,18 +354,22 @@ properties:
 A variable containing server data.  
 properties:
 
-| property | description | type |
-| ---- | ---- | ---- |
-| name | server name | [string](#string) |
-| tick | server tick | [number](#number) |
-| default_world | default world | [number](#number) |
-| worlds | loaded worlds | [list [world]](#list) |
-| players | players in the server | [list [player]](#list) |
-| livings | livings in the server | [list [entity]](#list) |
-| entities | entities in the server | [list [entity]](#list) |
-| ops | server operators | [list [string]](#list) |
-| bans | banned players | [list [string]](#list) |
-| whitelist | whitelisted players | [list [string]](#list) |
+| property      | description            | type                   |
+|---------------|------------------------|------------------------|
+| name          | server name            | [string](#string)      |
+| motd          | server motd            | [string](#string)      |
+| ip            | server ip address      | [string](#string)      |
+| port          | server port            | [number](#number)      |
+| tick          | server tick            | [number](#number)      |
+| default_world | default world          | [number](#number)      |
+| worlds        | loaded worlds          | [list [world]](#list)  |
+| players       | players in the server  | [list [player]](#list) |
+| livings       | livings in the server  | [list [entity]](#list) |
+| entities      | entities in the server | [list [entity]](#list) |
+| ops           | server operators       | [list [string]](#list) |
+| bans          | banned players         | [list [string]](#list) |
+| ip_bans       | ip banned players      | [list [string]](#list) |
+| whitelist     | whitelisted players    | [list [string]](#list) |
 
 ### config
 
